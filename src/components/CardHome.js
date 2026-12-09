@@ -46,6 +46,8 @@ const CardHome = () => {
     const dispatch = useDispatch()
     const { cardDataArray } = useSelector((state) => state.mainReducer)
 
+
+
     useEffect(() => {
         setOpenBackDrop(true)
 
@@ -59,7 +61,7 @@ const CardHome = () => {
 
 
 
-
+    console.log("cardDataArray-----", cardDataArray);
 
 
 
@@ -91,11 +93,17 @@ const CardHome = () => {
                     </Col>
                     <Col xs={12} md={6} lg={8}>
 
-                        {cardDesign === true ? currentCards &&
+                        {/* {cardDesign === true ? currentCards &&
                             currentCards.map((data) => (
                                 <Cards key={data.id} handleDeleteCard={handleDeleteCard} data={data} />
                             )) : currentCards &&
                         currentCards.map((data) => (
+                            <CardDesign key={data.id} handleDeleteCard={handleDeleteCard} data={data} />
+                        ))
+                        } */}
+
+                        {
+                            cardDataArray.map((data) => (
                             <CardDesign key={data.id} handleDeleteCard={handleDeleteCard} data={data} />
                         ))
                         }

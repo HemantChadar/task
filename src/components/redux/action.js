@@ -11,6 +11,7 @@ export const cardData = () => {
 
         try {
             const result = await ApiCall("posts");
+            console.log("result----",result);
             dispatch({
                 type: actionType.getCard,
                 payload: result
